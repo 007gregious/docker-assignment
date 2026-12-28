@@ -75,8 +75,8 @@ docker compose down -v
 
 ## Assignment submission
 
-- [GitHub Repository:](https://github.com/007gregious/docker-assignment)
-- [Docker Hub Repository:](https://hub.docker.com/repository/docker/sylvaikoh/love-calculator/general)
+- [GitHub Repository](https://github.com/007gregious/docker-assignment)
+- [Docker Hub Repository](https://hub.docker.com/repository/docker/sylvaikoh/love-calculator/general)
 - **Application Description:** Flask Love Calculator that stores calculation history in PostgreSQL.
 - **Docker Compose Status:** [Running successfully after verification]
 - **Screenshots:** Included in the `screenshots/` directory.
