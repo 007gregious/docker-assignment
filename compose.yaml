@@ -1,0 +1,44 @@
+services:
+  app:
+    build: .
+    image: sylvaikoh/love-calculator:1.0
+    container_name: love-app
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      POSTGRES_DB: love_db
+      POSTGRES_USER: love_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_password}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - love-network
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    container_name: love-db
+    environment:
+      POSTGRES_DB: love_db
+      POSTGRES_USER: love_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - love-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U love_user -d love_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  love-network:
+    driver: bridge
